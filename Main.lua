@@ -55,8 +55,8 @@ function ease_ante(mod, instant)
     return ease_ante_ref(mod, instant)
 end
 
-local ease_lives_ref = ease_lives
-function ease_lives(mod, instant)
+local ease_lives_ref = MP.UI.ease_lives
+function MP.UI.ease_lives(mod, instant)
 	MO.UTILS.send_json_event(MO.serverUrls, {user = MP.UTILS.get_username(), action = "life_lost"})
 	return ease_lives_ref(mod, instant)
 end
