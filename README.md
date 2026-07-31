@@ -171,3 +171,15 @@ seal can be Red, Gold, Blue, Purple
 {user = `<username>`, action = "current_hand", hand = `<hand_string>`}
 ### Example
 {user = "Fantom", action = "current_hand", hand = ";H-Q-c_base-none-none;C-Q-c_base-none-none;D-9-c_base-none-none;H-8-c_base-none-none;C-8-c_base-none-none;H-5-c_base-none-none;C-3-c_base-none-none;D-2-c_base-none-none"}
+## current_jokers
+Sent at start of PvP and whenever a hand/discard is used in PvP (same cadence as current_deck)
+Reports the current joker board left-to-right, so the final line-up can be recorded directly
+Syntax for a joker is as follows:
+key-edition-sticker
+key is Balatro's internal center key (e.g. j_blueprint)
+edition is e_`<edition>` (foil/holo/polychrome/negative) or none
+sticker can be eternal, perishable, rental or none
+### Format
+{user = `<username>`, action = "current_jokers", jokers = `<jokers_string>`}
+### Example
+{user = "Fantom", action = "current_jokers", jokers = ";j_blueprint-e_negative-eternal;j_baron-none-none;j_mime-none-perishable"}

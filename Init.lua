@@ -34,7 +34,8 @@ MO.UTILS = {
     deck_string = nil,
     current_deck_string = nil,
     current_hand_string = nil,
-    current_hand_string_with_delay = nil
+    current_hand_string_with_delay = nil,
+    jokers_string = nil
 }
 
 MO.TEMP = {
@@ -232,6 +233,7 @@ function MO.UTILS.start_pvp()
     MO.UTILS.send_json_event(MO.serverUrls, {user = MP.UTILS.get_username(), action = "pvp_discards", count = MO.discards})
     MO.UTILS.send_json_event(MO.serverUrls, {user = MP.UTILS.get_username(), action = "pvp_hands", score = 0, count = MO.hands})
     MO.UTILS.send_json_event(MO.serverUrls, {user = MP.UTILS.get_username(), action = "full_deck", deck = MO.UTILS.deck_string()})
+    MO.UTILS.send_json_event(MO.serverUrls, {user = MP.UTILS.get_username(), action = "current_jokers", jokers = MO.UTILS.jokers_string()})
     MO.UTILS.current_hand_string_with_delay(8)
 end
 
@@ -257,6 +259,24 @@ function MO.UTILS.current_hand_string()
         hand_str = hand_str .. ";" .. MP.UTILS.card_to_string(card)
     end
     return hand_str
+end
+
+-- Serialises the current joker board (left-to-right order)
+function MO.UTILS.jokers_string()
+    local jokers_str = ""
+    if not (G.jokers and G.jokers.cards) then return jokers_str end
+    for _, card in ipairs(G.jokers.cards) do
+        local key = (card.config and card.config.center_key) or "unknown"
+        local edition = card.edition and MP.UTILS.reverse_key_value_pairs(card.edition, true)["true"] or "none"
+        local sticker = "none"
+        if card.ability then
+            if card.ability.eternal then sticker = "eternal"
+            elseif card.ability.perishable then sticker = "perishable"
+            elseif card.ability.rental then sticker = "rental" end
+        end
+        jokers_str = jokers_str .. ";" .. key .. "-" .. edition .. "-" .. sticker
+    end
+    return jokers_str
 end
 
 function MO.UTILS.current_hand_string_with_delay(delay)
